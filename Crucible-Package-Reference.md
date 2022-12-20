@@ -168,153 +168,188 @@ This property takes an array of objects describing each unique quest.
 #### closenessRequirement
 *required*
 *Ranges from 0 to infinity.*
-The closeness level required for this quest to appear. Each time a player succesfully complete's an customer's quest the closeness level of the customer will rise. This quest (and corresponding dialogue tree) will only appear once a certain closeness level has been reached.
+The closeness level required for this quest to appear. Each time a player succesfully complete's a customer's quest the closeness level of the customer will rise. This quest (and corresponding dialogue tree) will only appear once a certain closeness level has been reached.
 
-It is possible to specify a quest/dialogue for every level of closeness or any subset of the total closeness levels. For example if you wanted a customer to have three quests which form a story and then have the customer continue coming in with a repeating quest you could define four quests ranging from closeness level 0-3. 
+It is possible to specify a quest/dialogue for every level of closeness or any subset of the total closeness levels. For example if you wanted a customer to have three quests which form a story and then have the customer continue coming in with a repeating quest you could define four quests ranging from closeness level 0-3. You would also need to set a maximumCloseness greater than 3 to allow for more than 3 visits.
 
-path
-This property controls the path that the ingredient will apply to the player's potion when used. This property uses the [SVG Path](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths) format, and supports the H/h (horizontal line), V/v (vertical line), L/l (line), and C/c (cubic bezier curve) commands. Paths can be easily created visually using vector art programs like Inkscape or Adobe Illustrator, or web tools like [SvgPathEditor](https://yqnn.github.io/svg-path-editor/). Keep in mind the limited command set though, as these tools occasionally try to use other unsupported commands.
+#### quest
+*required*
+A collection of properties specifying the non-dialogue details of a quest.
 
-Note that paths cannot start from anywhere other than the current potion bottle location, and they cannot teleport without leaving a trail. Because of these limitations, the M/m move commands act as L/l line commands.
+##### id
+Specifies the internal name this quest will go by. This may be useful for debugging your mod in game.
 
-The path command can take two forms:
+If unspecified an id will be generated for you.
 
-# Path specified as text
-path: "L 1,3"
-or
+##### karmaReward
+This property specifies the amount of reputation gained/lost on completion of the quest.
 
-# Path specifies with transforms
-path:
-  scaleX: 2
-  scaleY: 3
-  data: "L 1,3"
-The second form allows you to apply scale transformations to your path. This can be useful if you are porting a path previously created for the Pantry custom ingredients mod, which used an upside-down coordinate system. Setting scaleY to -1 will let these paths be used without modification.
+If unspecified the corresponding quest from the customer specified by inheritFrom will be used.
 
-grindStartPercent
-This value specifies how much of the path is available by default, and how much must be unlocked by grinding the ingredient with the morter. The value must be larger than 0, and less than 1. A value of 0.1 will make 10% of the path be available pre-ground, a value of 0.5 will make 50% of the path be available, and so on.
+##### desiredEffects
+A collection of effect names which can satisfy the quest. This should be the internal name used for this effect. The full list to choose from is here:
 
-Note that you cannot use 1 to make an ingredient that does not ever need to be ground, due to the way PotionCraft interprets ingredient paths. You can instead use a value very close to 1, like 0.999.
+```
+Healing
+Poison
+Fire
+Frost
+Explosion
+WildGrowth
+Strength
+Dexterity
+Swiftness
+Lightning
+Mana
+StoneSkin
+Sleep
+Light
+Charm
+Slowness
+Rage
+MagicalVision
+Acid
+Libido
+Invisibility
+Levitation
+Necromancy
+PoisonProtection
+LightningProtection
+FireProtection
+FrostProtection
+Gluing
+Slipperiness
+Stench
+AcidProtection
+AntiMagic
+Shrinking
+Enlargement
+Rejuvenation
+Inspiration
+Fragrance
+Fear
+Hallucinations
+Luck
+Curse
+```
 
-groundColor
-Specifies the color of the ground substance that appears when grinding this ingredient.
+For Crucible-added effects, the template name will be `<mod_id>.<effect_name>`.
 
-This can be a color code in a #rrggbb hexadecimal format, or a map of r, g and b values between 0 and 1.
+If left unspecified, the effects from the corresponding quest from the customer specified by inheritFrom will be used.
 
-isTeleportationIngredient
-This specifies whether the ingredient makes the potion perform a "teleport" effect, as seen on the crystal ingredients in the base game.
+##### subsequentVisitsQuestText
+This quest text will be used on subsequent visits if the quest is left uncompleted.
 
-Teleportation effect ingredients will follow the path automatically and without coming into contact with any bones along the path.
+This can take two forms.
 
-stackItems
-This property takes an array of objects describing the items that appear when the player drags this ingredient out into the world.
+By setting it to a text value, you can specify the text in all languages:
+```
+subsequentVisitsQuestText: Hey, I still need that potion.
+```
+Or, you can set it to a map of text in different languages:
+```
+subsequentVisitsQuestText:
+  en: Hey, I still need that potion.
+  es: Oye, todavía necesito esa poción.
+  ```
 
-Each stack item has the following properties:
+##### generateRandomMandatoryRequirements
+This is a property specifying whether or not random mandatory requirements will be generated.
 
-sprite
-A file path (relative to this mod's folder) of the sprite to render for this stack item.
+Setting this to false will prevent mandatory requirements from being generated for this customer (outside of your manually specified mandatory requirements).
 
-collision
-SVG path data describing the shape of the hitbox for this item when the item collides against the world (shelves, tables, ground)
+Setting this to true will compeltely override any mandatory requirements you specify for this quest and allow random mandatory requirements to be generated like for any other quest.
 
-This property uses the [SVG Path](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths) format, and supports the M/m (move) H/h (horizontal line), V/v (vertical line), and L/l (line) commands. Paths can be easily created visually using vector art programs like Inkscape or Adobe Illustrator, or web tools like [SvgPathEditor](https://yqnn.github.io/svg-path-editor/). Keep in mind the limited command set though, as these tools occasionally try to use other unsupported commands.
+If left unspecified, the value will be set to false.
 
-Note that collision currently only supports making the figure out of straight lines, so the C/c bezier curve commands do not function here.
+##### generateRandomOptionalRequirements
+This is a property specifying whether or not random optional requirements will be generated.
 
-The value of this property can take two forms: A svg path string, or an object containing the path and scale data:
+Setting this to false will prevent optional requirements from being generated for this customer (outside of your manually specified optional requirements).
 
-collision: "M 5,5 L2,3 L3,2"
-or
+Setting this to true will compeltely override any optional requirements you specify for this quest and allow random optional requirements to be generated like for any other quest.
 
-collision:
-  data: "M 5,5 L2,3 L3,2"
-  scaleX: 0.5
-  scaleY: 0.5
-selfCollision
-SVG path data describing the collision of this item against other stack items, particularly when inside the mortar.
+If left unspecified, the value will be set to false.
 
-In general, this collision shape should be smaller than the sprite, to allow the stack items to compress up when placed into the mortar and ground.
 
-Otherwise, this option has the same behavior characteristics as collision above.
+##### mandatoryRequirements
+This property takes an array of objects describing each mandatory potion requirement.
 
-positionInStack
-A vector describing the position of this item when the entire stack of items is being held by the player. When making ingredients that contain multiple items, this is used to position each item relative to the mouse.
+If left unspecified, mandatory requirements may still be generated depending on how generateRandomMandatoryRequirements is set.
 
-It can take the form of a comma seperated string, or an object with x and y values:
+For details on how to specify requirements see: [Quest Requirements](https://github.com/AndrewFahlgren/potioncraft-crucible/wiki/Crucible-Package-Reference#quest_requirements)
 
-positionInStack: 2,3
-or
 
-positionInStack:
-  x: 2
-  y: 3
-angleInStack
-The angle this item takes when the entire stack of items is being held by the player.
+##### optionalRequirements
+This property takes an array of objects describing each optional potion requirement.
 
-This takes a number that represents the value in degrees.
+If left unspecified, optional requirements may still be generated depending on how generateRandomOptionalRequirements is set.
 
-grindsInto
-This takes an array of more stack items. These items will replace the current item when the ingredient is ground in the morter.
+For details on how to specify requirements see: [Quest Requirements](https://github.com/AndrewFahlgren/potioncraft-crucible/wiki/Crucible-Package-Reference#quest_requirements)
 
-Note that you have the option of specifying one or more items. Specifying one item is useful when setting up progressively ground sprites for a single item. Specifying multiple items can be useful when making items that need to split or break into multiple fragments.
+##### Quest Requirements
+Each requirement is specified using seperate fields. Some requirements will only require a single field to be specified and some may require two fields to be specified.
 
-This property is recursive, and each object in the array supports all stackItem properties.
+###### additionalEffect
+If set to true this property will specify an additional effects requirement.
 
-isStackItemSolid
-If set to true, the stack items will behave as solid objects when being ground in the mortar. Solid items must be crushed with some force, while non solid items smoothly grind as the pestle comes in contact with them.
+Example:
+```
+optionalRequirements:
+  - additionalEffect: true
+```
 
-soldBy
-Supplied by plugin: RoboPhredDev.PotionCraft.Crucible.NPCs
+###### onlyStrongPotions
+If set to true this property will specify a requirement that the potion contain a level 3 effect which satisfies the quest.
 
-Specifies one or more npc traders to sell this ingredient.
+Example:
+```
+optionalRequirements:
+  - onlyStrongPotions: true
+```
 
-soldBy:
-  - npcTemplateName: "HerbalistNpc 1"
-    minCount: 2
-    maxCount: 4
-    chanceToAppear: 0.4
-  - npcTag:
-      - SellsOrganic
-    minCount: 2
-    maxCount: 4
-    chanceToAppear: 0.4
-The npc to sell the ingredient can be specified in one of two ways: The npc template can be specified directly, or a 'npc tag' can be specified.
+###### onlyWeakPotions
+If set to true this property will specify a requirement that the potion contain a level 1 effect which satisfies the quest.
 
-NPC Tags
-NPC Tags are the recommended way to set up ingredient sales, as they allow your ingredient to be sold by npcs added by other mods, or any future npcs the game may add during development. Each tag corresponds to an attribute an npc may have. Crucible comes with several tags automatically applied to the base game npcs, and mods may define their own custom tags.
+Example:
+```
+optionalRequirements:
+  - onlyWeakPotions: true
+```
 
-The tags that Crucible configures by default are:
+###### maximumIngredients
+*Value range: 1-3*
+If specified this property will specify a requirement that a potion have only n types of different ingredients where n is a value between 1 and 3.
 
-SellsHerbs
-SellsMushrooms
-SellsCrystals
-SellsAlchemyMachine
-SellsOrganic
-SellsInorganic
-SellsIngredients
-IsHerbalist
-IsMushroomer
-IsDwarfMiner
-IsAlchemist
-IsTravelingMerchant
-IsGroundhogDayNpc
-For example, to make your ingredient be sold by the alchemist after the infinite repeating day has been reached, you can specify:
+Example:
+```
+optionalRequirements:
+  - maximumIngredients: 3
+```
 
-soldBy:
-  npcTag: 
-    - IsAlchemist
-    - IsGroundhogDayNpc
-Or, if you want your ingredient to be sold by anyone who sells crystals:
+###### ingredientNotAllowed
+If specified this property will specify a requirement that a potion not contain a specific ingredient. The value of this property should be set to a valid ingredient id. You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
 
-soldBy:
-  npcTag: SellsCrystals
-NPC Templates
-PotionCraft uses a complex template system to generate its npcs. If you know the name of the specific template of the npc trader you want to sell your ingredient, you can specify it with npcTemplateName.
+Example:
+```
+optionalRequirements:
+  - ingredientNotAllowed: Waterbloom
+```
 
-minCount
-The minimum number of items this npc will stock. If the npc decides to stock the item (see chanceToAppear), then the number of items they will have will be between this and maxCount.
+###### needAtleastOneIngredient
+If specified this property will specify a requirement that a potion contain at least one of a specific ingredient. The value of this property should be set to a valid ingredient id. You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
 
-maxCount
-The maximum number of items this npc will stock. If the npc decides to stock the item (see chanceToAppear), then the number of items they will have will be minCount and this.
+Example:
+```
+optionalRequirements:
+  - needAtleastOneIngredient: Waterbloom
+```
 
-chanceToAppear
-The percent chance of this item appearing when the npc trader visits. This is in a decimal form; 0.5 is 50%, 1 is 100%.
+###### mainIngredient
+If specified this property will specify a requirement that at least half of the potion's ingredients are a specific ingredient. The value of this property should be set to a valid ingredient id. You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
+
+Example:
+```
+optionalRequirements:
+  - mainIngredient: Waterbloom
+```
