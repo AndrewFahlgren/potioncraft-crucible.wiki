@@ -353,3 +353,56 @@ Example:
 optionalRequirements:
   - mainIngredient: Waterbloom
 ```
+
+#### dialogue
+*required*
+A collection of properties specifying the full dialogue tree for the customer interaction at this closeness level.
+
+Dialogue is specified in a tree format using dialogue nodes and answers. Dialogue nodes specify some sort of dialogue and a list of answers the player can choose from. Answer nodes specify the text of the answer as well as what happens when that answer is chosen. This can be done by specifying another dialogue node with the nextNode property or by marking it as a isConversationEndAnswer. If neither property is set the answer will simply return to the previous dialogue node.
+
+##### dialogueText
+*required*
+A property defining the customer's dialogue text for this dialogue node.
+
+This can take two forms.
+
+By setting it to a text value, you can specify the text in all languages:
+```
+dialogueText: Hey, I need a potion.
+```
+Or, you can set it to a map of text in different languages:
+```
+dialogueText:
+  en: Hey, I need a potion.
+  es: Oye, necesito una poción.
+  ```
+
+##### answers
+*required*
+A collection of properties specifying all possible player responses for this dialogue node. 
+
+Answer nodes specify the text of the answer as well as what happens when that answer is chosen. This can be done by specifying another dialogue node with the nextNode property or by marking it as a isConversationEndAnswer. If neither property is set the answer will simply return to the previous dialogue node.
+
+Note: you do not need to include answer nodes for many different default responses. There is no need to include answer nodes for any of the following answers:
+
+*Give potion
+Start haggle*
+
+
+
+###### answerText
+*required*
+A property defining the response text for this answer node.
+
+This can take two forms.
+
+By setting it to a text value, you can specify the text in all languages:
+```
+answerText: Why do you need this potion?
+```
+Or, you can set it to a map of text in different languages:
+```
+answerText:
+  en: Why do you need this potion?
+  es: ¿Por qué necesitas esta poción?
+  ```
