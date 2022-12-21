@@ -595,9 +595,18 @@ If left unspecified, this value will be inherited from the inheritFrom customer.
 
 *1-100*
 
-Specifies the maximum closeness level that can be acheived with this trader. Each time a player succesfully complete's a trader's quest or buys/sells the closeness level of the trader will rise. Raising this can be useful if you want to create more quests or have more visits between quests.
+Specifies the maximum closeness level that can be acheived with this trader. Each time a player succesfully complete's a trader's quest (or buys/sells when there is no quest) the closeness level of the trader will rise. Raising this can be useful if you want to create more quests or have more visits between quests.
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
+
+## dayTimeForSpawn
+*Optional*
+
+*0-100*
+
+Specifies the time of day the trader will arrive. A value of 0 will cause the trader to appear at the start of the day and a value of 100 will cause the trader to come at the end of the day.
+
+If left unspecified, this value will be inherited from the inheritFrom trader.
 
 ## gold
 *Optional*
@@ -746,7 +755,7 @@ This property takes an array of objects describing each unique quest.
 
 *Ranges from 0 to infinity.*
 
-The closeness level required for this quest to appear. Each time a player succesfully complete's a trader's quest or buy/sell good with the trader the closeness level of the trader will rise. This quest (and corresponding dialogue tree) will only appear once a certain closeness level has been reached.
+The closeness level required for this quest to appear. Each time a player succesfully complete's a trader's quest or (buy/sell when there is no quest) the closeness level of the trader will rise. This quest (and corresponding dialogue tree) will only appear once a certain closeness level has been reached.
 
 It is possible to specify a quest/dialogue for every level of closeness or any subset of the total closeness levels.
 
