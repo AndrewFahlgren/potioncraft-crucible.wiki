@@ -510,7 +510,7 @@ Setting this to true will treat this answer as a back to beginning node meaning 
 
 If left unspecified, the value will be set to false.
 
-# Traders
+# Trader Items
 An trader item defines a custom trader to add to the game.
 
 All properties are supplied by the net.RoboPhredDev.PotionCraft.Crucible.NPC plugin unless otherwise noted.
