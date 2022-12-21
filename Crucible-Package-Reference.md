@@ -30,7 +30,6 @@ For base game story customers, the following template names are available:
 
 ```
 Brewer
-EvilDude
 Fisherman
 Guard
 MonsterHunter
@@ -379,14 +378,20 @@ dialogueText:
 
 ##### answers
 *required*
-A collection of properties specifying all possible player responses for this dialogue node. 
+*1-4*
+A collection of properties specifying all possible player responses for this dialogue node.
 
-Answer nodes specify the text of the answer as well as what happens when that answer is chosen. This can be done by specifying another dialogue node with the nextNode property or by marking it as a isConversationEndAnswer. If neither property is set the answer will simply return to the previous dialogue node.
+If left unspecified, a back button will be created for you in cases where a back button is necessary.
 
-Note: you do not need to include answer nodes for many different default responses. There is no need to include answer nodes for any of the following answers:
+Answer nodes specify the text of the answer as well as what happens when that answer is chosen. This can be done by specifying another dialogue node with the nextNode property or by marking it as a isConversationEndAnswer or isBackToBeginningAnswer. If none of these properties are set the answer will simply return to the previous dialogue node.
+
+Only a single answer node may be specified for the first dialogue node. On subsequent nodes up to 4 answers can be specified. If none of the 4 answers are back buttons and there is no way back by exploring the dialogue tree the last answer will be removed and a back button will replace it to prevent soft locks.
+
+Note: you do not need to include answer nodes for the default answers for quest nodes. These include:
 
 *Give potion
-Start haggle*
+Start haggle
+End dialogue*
 
 
 
