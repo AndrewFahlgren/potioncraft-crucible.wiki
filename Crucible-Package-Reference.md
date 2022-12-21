@@ -11,17 +11,17 @@ traders:
  - id: my_trader
    # ...trader properties
    ```
-## Customer Items
+# Customer Items
 An customer item defines a custom customer to add to the game.
 
 All properties are supplied by the net.RoboPhredDev.PotionCraft.Crucible.NPC plugin unless otherwise noted.
 
-### id
+## id
 *required*
 
 Specifies the internal name this customer template will go by. It can be used by other mods to reference your customer.
 
-### inheritFrom
+## inheritFrom
 The customer template name of a base game customer to copy from. The customer will be cloned from the base game customer, meaning any option you do not specify will be copied from this customer.
 
 Your customer will be created from a story customer with unique quests.
@@ -40,7 +40,7 @@ For Crucible-added customers, the template name will be `<mod_id>.<customer_id>`
 
 If left unspecified, "Brewer" will be used as the default.
 
-### maximumCloseness
+## maximumCloseness
 
 *1-100*
 
@@ -52,7 +52,7 @@ Currently the only NPCs which can spawn indefinitely are traders and faction bas
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
 
-### chanceToAppear
+## chanceToAppear
 *Optional*
 
 *0-10*
@@ -61,7 +61,7 @@ Specifies the chance for this customer to appear on any given day. This can be a
 
 If left unspecified a value of 1 will be used as the default. This will result in a typical spawn rate.
 
-### minimumDaysOfCooldown
+## minimumDaysOfCooldown
 *Optional*
 
 *1-infinite*
@@ -70,7 +70,7 @@ Specifies the lower bound used when randomizing a customer's cooldown after a vi
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
 
-### maximumDaysOfCooldown
+## maximumDaysOfCooldown
 *Optional*
 
 *1-infinite*
@@ -79,7 +79,7 @@ Specifies the upper bound used when randomizing a customer's cooldown after a vi
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
 
-### maximumDaysOfCooldown
+## maximumDaysOfCooldown
 *Optional*
 
 *1-infinite*
@@ -88,131 +88,131 @@ Specifies the upper bound used when randomizing a customer's cooldown after a vi
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
 
-### appearance
+## appearance
 A collection of properties controlling the appearance of the customer.
 
 If unspecified, the crucible customer will appear exactly the same as the inherited from customer.
 
-#### headShape
+### headShape
 A collection of properties controlling the appearance of the customer's head shape.
 
 If unspecified, the head shape of the customer specified by inheritFrom is used.
 
-##### mask
+#### mask
 The head shape mask sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### background
+#### background
 The head background sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### contour
+#### contour
 The head contour sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### scratches
+#### scratches
 The scratches background sprite. This should be the name of a png file inside your mod folder. This image should contain the "scratches" which will be overlayed on the head background.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-#### hairStyle
+### hairStyle
 A collection of properties controlling the appearance of the customer's hair.
 
 If unspecified, the hair of the customer specified by inheritFrom is used.
 
-##### frontLeft
+#### frontLeft
 The frontLeft sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### frontRight
+#### frontRight
 The frontRight sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-#####back
+#### back
 The back sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-#### face
+### face
 A collection of properties controlling the appearance of the customer's face.
 
 If unspecified, the face of the customer specified by inheritFrom is used.
 
-##### positiveReaction
+#### positiveReaction
 The positiveReaction sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### negativeReaction
+#### negativeReaction
 The negativeReaction sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### idle
+#### idle
 The idle sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, not sure...
 
-##### anger1
+#### anger1
 The anger1 sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### anger2
+#### anger2
 The anger2 sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### happy1
+#### happy1
 The happy1 sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-#### eyes
+### eyes
 A collection of properties controlling the appearance of the customer's eyes.
 
 If unspecified, the eyes of the customer specified by inheritFrom is used.
 
-##### leftEye
+#### leftEye
 The leftEye sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### rightEye
+#### rightEye
 The rightEye sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
 
-#### body
+### body
 A collection of properties controlling the appearance of the customer's bace.
 
 If unspecified, the bace of the customer specified by inheritFrom is used.
 
-##### torso
+#### torso
 The torso sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### leftArm
+#### leftArm
 The leftArm sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-##### rightArm
+#### rightArm
 The rightArm sprite. This should be the name of a png file inside your mod folder.
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
-### quests
+## quests
 This property takes an array of objects describing each unique quest.
 
-#### closenessRequirement
+### closenessRequirement
 *required*
 
 *Ranges from 0 to infinity.*
@@ -221,22 +221,22 @@ The closeness level required for this quest to appear. Each time a player succes
 
 It is possible to specify a quest/dialogue for every level of closeness or any subset of the total closeness levels. For example if you wanted a customer to have three quests which form a story and then have the customer continue coming in with a repeating quest you could define four quests ranging from closeness level 0-3. You would also need to set a maximumCloseness greater than 3 to allow for more than 3 visits.
 
-#### quest
+### quest
 *required*
 
 A collection of properties specifying the non-dialogue details of a quest.
 
-##### id
+#### id
 Specifies the internal name this quest will go by. This may be useful for debugging your mod in game.
 
 If unspecified an id will be generated for you.
 
-##### karmaReward
+#### karmaReward
 This property specifies the amount of reputation gained/lost on completion of the quest.
 
 If unspecified the corresponding quest from the customer specified by inheritFrom will be used.
 
-##### desiredEffects
+#### desiredEffects
 A collection of effect names which can satisfy the quest. This should be the internal name used for this effect. The full list to choose from is here:
 
 ```
@@ -287,7 +287,7 @@ For Crucible-added effects, the template name will be `<mod_id>.<effect_name>`.
 
 If left unspecified, the effects from the corresponding quest from the customer specified by inheritFrom will be used.
 
-##### subsequentVisitsQuestText
+#### subsequentVisitsQuestText
 This quest text will be used on subsequent visits if the quest is left uncompleted.
 
 This can take two forms.
@@ -303,7 +303,7 @@ subsequentVisitsQuestText:
   es: Oye, todavía necesito esa poción.
   ```
 
-##### generateRandomMandatoryRequirements
+#### generateRandomMandatoryRequirements
 This is a property specifying whether or not random mandatory requirements will be generated.
 
 Setting this to false will prevent mandatory requirements from being generated for this customer (outside of your manually specified mandatory requirements).
@@ -312,7 +312,7 @@ Setting this to true will compeltely override any mandatory requirements you spe
 
 If left unspecified, the value will be set to false.
 
-##### generateRandomOptionalRequirements
+#### generateRandomOptionalRequirements
 This is a property specifying whether or not random optional requirements will be generated.
 
 Setting this to false will prevent optional requirements from being generated for this customer (outside of your manually specified optional requirements).
@@ -322,7 +322,7 @@ Setting this to true will compeltely override any optional requirements you spec
 If left unspecified, the value will be set to false.
 
 
-##### mandatoryRequirements
+#### mandatoryRequirements
 This property takes an array of objects describing each mandatory potion requirement.
 
 If left unspecified, mandatory requirements may still be generated depending on how generateRandomMandatoryRequirements is set.
@@ -330,17 +330,17 @@ If left unspecified, mandatory requirements may still be generated depending on 
 For details on how to specify requirements see: [Quest Requirements](https://github.com/AndrewFahlgren/potioncraft-crucible/wiki/Crucible-Package-Reference#quest_requirements)
 
 
-##### optionalRequirements
+#### optionalRequirements
 This property takes an array of objects describing each optional potion requirement.
 
 If left unspecified, optional requirements may still be generated depending on how generateRandomOptionalRequirements is set.
 
 For details on how to specify requirements see: [Quest Requirements](https://github.com/AndrewFahlgren/potioncraft-crucible/wiki/Crucible-Package-Reference#quest_requirements)
 
-##### Quest Requirements
+#### Quest Requirements
 Each requirement is specified using seperate fields. Some requirements will only require a single field to be specified and some may require two fields to be specified.
 
-###### additionalEffect
+##### additionalEffect
 If set to true this property will specify an additional effects requirement.
 
 Example:
@@ -349,7 +349,7 @@ optionalRequirements:
   - additionalEffect: true
 ```
 
-###### onlyStrongPotions
+##### onlyStrongPotions
 If set to true this property will specify a requirement that the potion contain a level 3 effect which satisfies the quest.
 
 Example:
@@ -358,7 +358,7 @@ optionalRequirements:
   - onlyStrongPotions: true
 ```
 
-###### onlyWeakPotions
+##### onlyWeakPotions
 If set to true this property will specify a requirement that the potion contain a level 1 effect which satisfies the quest.
 
 Example:
@@ -367,7 +367,7 @@ optionalRequirements:
   - onlyWeakPotions: true
 ```
 
-###### maximumIngredients
+##### maximumIngredients
 *Value range: 1-3*
 If specified this property will specify a requirement that a potion have only n types of different ingredients where n is a value between 1 and 3.
 
@@ -377,7 +377,7 @@ optionalRequirements:
   - maximumIngredients: 3
 ```
 
-###### ingredientNotAllowed
+##### ingredientNotAllowed
 If specified this property will specify a requirement that a potion not contain a specific ingredient. The value of this property should be set to a valid ingredient id. You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
 
 Example:
@@ -386,7 +386,7 @@ optionalRequirements:
   - ingredientNotAllowed: Waterbloom
 ```
 
-###### needAtleastOneIngredient
+##### needAtleastOneIngredient
 If specified this property will specify a requirement that a potion contain at least one of a specific ingredient. The value of this property should be set to a valid ingredient id. You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
 
 Example:
@@ -395,7 +395,7 @@ optionalRequirements:
   - needAtleastOneIngredient: Waterbloom
 ```
 
-###### mainIngredient
+##### mainIngredient
 If specified this property will specify a requirement that at least half of the potion's ingredients are a specific ingredient. The value of this property should be set to a valid ingredient id. You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
 
 Example:
@@ -404,14 +404,14 @@ optionalRequirements:
   - mainIngredient: Waterbloom
 ```
 
-#### dialogue
+### dialogue
 *required*
 
 A collection of properties specifying the full dialogue tree for the customer interaction at this closeness level.
 
 Dialogue is specified in a tree format using dialogue nodes and answers. Dialogue nodes specify some sort of dialogue and a list of answers the player can choose from. Answer nodes specify the text of the answer as well as what happens when that answer is chosen. This can be done by specifying another dialogue node with the nextNode property or by marking it as a isConversationEndAnswer. If neither property is set the answer will simply return to the previous dialogue node.
 
-##### dialogueText
+#### dialogueText
 *required*
 A property defining the customer's dialogue text for this dialogue node.
 
@@ -428,7 +428,7 @@ dialogueText:
   es: Oye, necesito una poción.
   ```
 
-##### answers
+#### answers
 *optional*
 
 *1-4*
@@ -449,7 +449,7 @@ End dialogue*
 
 
 
-###### answerText
+##### answerText
 *required*
 
 A property defining the response text for this answer node.
@@ -466,14 +466,14 @@ answerText:
   en: Why do you need this potion?
   es: ¿Por qué necesitas esta poción?
   ```
-###### nextNode
+##### nextNode
 *Optional*
 
 A collection of properties which specify a dialogue node. For a full description of the available properties see [dialogue](https://github.com/AndrewFahlgren/potioncraft-crucible/wiki/Crucible-Package-Reference#dialogue)
 
 If unspecified this answer will be treated as a back button, going back to the previous node unless isConversationEndAnswer or isBackToBeginningAnswer is specified.
 
-###### isConversationEndAnswer
+##### isConversationEndAnswer
 *Optional*
 
 This is a property specifying whether or not this answer node will end the conversation when chosen by the player.
@@ -482,7 +482,7 @@ Setting this to true will treat this answer as an end of conversation node.
 
 If left unspecified, the value will be set to false.
 
-###### isBackToBeginningAnswer
+##### isBackToBeginningAnswer
 *Optional*
 
 This is a property specifying whether or not this answer node will work as a back button which returns to the first dialogue node.
