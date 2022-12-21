@@ -429,7 +429,7 @@ dialogueText:
   ```
 
 ##### answers
-*required*
+*optional*
 
 *1-4*
 
