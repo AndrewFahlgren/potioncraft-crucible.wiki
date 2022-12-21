@@ -437,6 +437,16 @@ dialogueText:
   es: Oye, necesito una poción.
   ```
 
+#### isQuestNode
+*optional*
+
+This is a property specifying whether or not this dialogue node is a quest node. Only one quest node can be specified per dialogue tree.
+
+Setting this to true will treat this dialogue as a quest node. This will mean that only a single answer will be allowed and the scales will be available for a potion to be offered to the customer.
+
+If left unspecified, the first dialogue node will be selected as the quest node. When constructing customers this field is purely optional and only useful if you want to lead the conversation with dialogue instead of starting right off with the quest.
+
+
 #### answers
 *optional*
 
