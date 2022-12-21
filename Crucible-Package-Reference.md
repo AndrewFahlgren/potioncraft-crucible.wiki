@@ -40,6 +40,54 @@ For Crucible-added customers, the template name will be `<mod_id>.<customer_id>`
 
 If left unspecified, "Brewer" will be used as the default.
 
+### maximumCloseness
+
+*1-100*
+
+Specifies the maximum closeness level that can be acheived with this customer. Each time a player succesfully complete's a customer's quest the closeness level of the customer will rise. Once the maximum closeness is reached this customer will stop spawning.
+
+Effectivly this value will specify the total number of succesful visits for the customer.
+
+Currently the only NPCs which can spawn indefinitely are traders and faction based customers.
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
+### chanceToAppear
+*Optional*
+
+*0-10*
+
+Specifies the chance for this customer to appear on any given day. This can be any number greater than 0 but the default for typical plot npcs is 1. This number only comes into play if there are multiple plot/modded customers off cooldown and able to spawn on the same day.
+
+If left unspecified a value of 1 will be used as the default. This will result in a typical spawn rate.
+
+### minimumDaysOfCooldown
+*Optional*
+
+*1-infinite*
+
+Specifies the lower bound used when randomizing a customer's cooldown after a visit. If this is set to the same value as maximumDaysOfCooldown the cooldown will be non-random.
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
+### maximumDaysOfCooldown
+*Optional*
+
+*1-infinite*
+
+Specifies the upper bound used when randomizing a customer's cooldown after a visit. If this is set to the same value as minimumDaysOfCooldown the cooldown will be non-random.
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
+### maximumDaysOfCooldown
+*Optional*
+
+*1-infinite*
+
+Specifies the upper bound used when randomizing a customer's cooldown after a visit. If this is set to the same value as minimumDaysOfCooldown the cooldown will be non-random.
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
 ### appearance
 A collection of properties controlling the appearance of the customer.
 
@@ -166,13 +214,16 @@ This property takes an array of objects describing each unique quest.
 
 #### closenessRequirement
 *required*
+
 *Ranges from 0 to infinity.*
+
 The closeness level required for this quest to appear. Each time a player succesfully complete's a customer's quest the closeness level of the customer will rise. This quest (and corresponding dialogue tree) will only appear once a certain closeness level has been reached.
 
 It is possible to specify a quest/dialogue for every level of closeness or any subset of the total closeness levels. For example if you wanted a customer to have three quests which form a story and then have the customer continue coming in with a repeating quest you could define four quests ranging from closeness level 0-3. You would also need to set a maximumCloseness greater than 3 to allow for more than 3 visits.
 
 #### quest
 *required*
+
 A collection of properties specifying the non-dialogue details of a quest.
 
 ##### id
@@ -355,6 +406,7 @@ optionalRequirements:
 
 #### dialogue
 *required*
+
 A collection of properties specifying the full dialogue tree for the customer interaction at this closeness level.
 
 Dialogue is specified in a tree format using dialogue nodes and answers. Dialogue nodes specify some sort of dialogue and a list of answers the player can choose from. Answer nodes specify the text of the answer as well as what happens when that answer is chosen. This can be done by specifying another dialogue node with the nextNode property or by marking it as a isConversationEndAnswer. If neither property is set the answer will simply return to the previous dialogue node.
@@ -378,7 +430,9 @@ dialogueText:
 
 ##### answers
 *required*
+
 *1-4*
+
 A collection of properties specifying all possible player responses for this dialogue node.
 
 If left unspecified, a back button will be created for you in cases where a back button is necessary.
@@ -397,6 +451,7 @@ End dialogue*
 
 ###### answerText
 *required*
+
 A property defining the response text for this answer node.
 
 This can take two forms.
@@ -411,3 +466,27 @@ answerText:
   en: Why do you need this potion?
   es: ¿Por qué necesitas esta poción?
   ```
+###### nextNode
+*Optional*
+
+A collection of properties which specify a dialogue node. For a full description of the available properties see [dialogue](https://github.com/AndrewFahlgren/potioncraft-crucible/wiki/Crucible-Package-Reference#dialogue)
+
+If unspecified this answer will be treated as a back button, going back to the previous node unless isConversationEndAnswer or isBackToBeginningAnswer is specified.
+
+###### isConversationEndAnswer
+*Optional*
+
+This is a property specifying whether or not this answer node will end the conversation when chosen by the player.
+
+Setting this to true will treat this answer as an end of conversation node.
+
+If left unspecified, the value will be set to false.
+
+###### isBackToBeginningAnswer
+*Optional*
+
+This is a property specifying whether or not this answer node will work as a back button which returns to the first dialogue node.
+
+Setting this to true will treat this answer as a back to beginning node meaning when this answer is selected the player will be returned to initial dialogue node.
+
+If left unspecified, the value will be set to false.
