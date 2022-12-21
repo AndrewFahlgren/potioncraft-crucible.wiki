@@ -88,6 +88,15 @@ Specifies the upper bound used when randomizing a customer's cooldown after a vi
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
 
+## gender
+*Optional*
+
+*Male or Female*
+
+Specifies the gender of the customer. This value is currently used to pick between reactions in some cases.
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
 ## appearance
 A collection of properties controlling the appearance of the customer.
 
