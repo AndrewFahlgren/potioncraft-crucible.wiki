@@ -88,6 +88,15 @@ Specifies the upper bound used when randomizing a customer's cooldown after a vi
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
 
+## visualMood
+*Optional*
+
+*Bad, Normal or Good*
+
+Specifies the default visual mood of the customer.
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
 ## gender
 *Optional*
 
@@ -96,6 +105,59 @@ If left unspecified, this value will be inherited from the inheritFrom customer.
 Specifies the gender of the customer. This value is currently used to pick between reactions in some cases.
 
 If left unspecified, this value will be inherited from the inheritFrom customer.
+
+## hagglingThemes
+*Optional*
+
+A collection of properties specifing the haggling theme to use at each haggling dificulty level.
+
+Available themes to choose from are:
+```
+Alchemy
+Alcohol
+Assassination
+Emotions
+Fishing
+Food
+Herbs
+Magic
+Minerals
+Monsters
+Mushrooms
+Music
+Reading
+Terrains
+Wealth
+Weapons
+Weather
+```
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
+### veryEasyTheme
+*Required*
+
+Specifies the theme used for the very easy haggle difficulty.
+
+### easyTheme
+*Required*
+
+Specifies the theme used for the easy haggle difficulty.
+
+### mediumTheme
+*Required*
+
+Specifies the theme used for the medium haggle difficulty.
+
+### hardTheme
+*Required*
+
+Specifies the theme used for the hardhaggle difficulty.
+
+### veryHardTheme
+*Required*
+
+Specifies the theme used for the very hard haggle difficulty.
 
 ## appearance
 A collection of properties controlling the appearance of the customer.
@@ -617,6 +679,15 @@ Specifies the amount of gold the trader will have on them when they visit.
 
 If left unspecified, this value will be inherited from the inheritFrom trader. By default this value is 1000.
 
+## visualMood
+*Optional*
+
+*Bad, Normal or Good*
+
+Specifies the default visual mood of the trader.
+
+If left unspecified, this value will be inherited from the inheritFrom trader.
+
 ## gender
 *Optional*
 
@@ -625,6 +696,113 @@ If left unspecified, this value will be inherited from the inheritFrom trader. B
 Specifies the gender of the trader. This value is currently used to pick between reactions in some cases.
 
 If left unspecified, this value will be inherited from the inheritFrom trader.
+
+## tags
+*optional*
+
+A collection of internal crucible tags. Custom ingredients can use these tags to add their ingredients to your custom trader.
+
+These are the current tags which are automatically created for base game traders. If any of these tags are added to your trader then custom ingredients which target one of those tags will also be applied to your trader's inventory.
+
+```
+Herbalist
+Mushroomer
+Alchemist
+Dwarf
+WMerchant
+```
+
+If left unspecified, the trader will have no tags.
+
+## items
+A collection of objects which specify the items the trader will sell at each level of closeness.
+
+### inventoryItemName
+*Required*
+
+This is the in game name of the item to be sold. This can be the name of any inventory item which includes ingredients, salts, and tradable upgrades (i.e alchemy machine parts and recipe book pages).
+
+You can find a full list of valid ingredient ids (and how to reference mod ingredient ids) [here](https://github.com/RoboPhred/potioncraft-crucible/wiki/Crucible-Package-Reference#customer_itmes).
+
+This is a full list of the other available inventory item names currently available.
+
+```
+Moon Salt
+Philosopher's Salt
+Sun Salt
+Void Salt
+Alchemy Machine Upgrade 1
+Alchemy Machine Upgrade 2
+Alchemy Machine Upgrade 3
+LifeSalt Recipe Upgrade
+MoonSalt Recipe Upgrade
+PhilosophersSalt Recipe Upgrade
+SunSalt Recipe Upgrade
+VoidSalt Recipe Upgrade
+Oil Upgrade
+Wine Upgrade
+Recipe Book Slots Upgrade
+```
+
+### closenessRequirement
+*Required*
+*0-maxCloseness*
+
+This property specifies the closeness level required for this item to show up in the trader's inventory. It should range from 0 to the maximum trader closeness specified using the maxCloseness property.
+
+## hagglingThemes
+*Optional*
+
+A collection of properties specifing the haggling theme to use at each haggling dificulty level.
+
+Available themes to choose from are:
+```
+Alchemy
+Alcohol
+Assassination
+Emotions
+Fishing
+Food
+Herbs
+Magic
+Minerals
+Monsters
+Mushrooms
+Music
+Reading
+Terrains
+Wealth
+Weapons
+Weather
+```
+
+If left unspecified, this value will be inherited from the inheritFrom customer.
+
+### veryEasyTheme
+*Required*
+
+Specifies the theme used for the very easy haggle difficulty.
+
+### easyTheme
+*Required*
+
+Specifies the theme used for the easy haggle difficulty.
+
+### mediumTheme
+*Required*
+
+Specifies the theme used for the medium haggle difficulty.
+
+### hardTheme
+*Required*
+
+Specifies the theme used for the hardhaggle difficulty.
+
+### veryHardTheme
+*Required*
+
+Specifies the theme used for the very hard haggle difficulty.
+
 
 ## appearance
 A collection of properties controlling the appearance of the trader.
