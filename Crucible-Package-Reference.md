@@ -727,6 +727,7 @@ You can find a full list of valid ingredient ids (and how to reference mod ingre
 This is a full list of the other available inventory item names currently available.
 
 ```
+Life Salt
 Moon Salt
 Philosopher's Salt
 Sun Salt
