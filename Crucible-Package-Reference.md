@@ -705,11 +705,18 @@ A collection of internal crucible tags. Custom ingredients can use these tags to
 These are the current tags which are automatically created for base game traders. If any of these tags are added to your trader then custom ingredients which target one of those tags will also be applied to your trader's inventory.
 
 ```
-Herbalist
-Mushroomer
-Alchemist
-Dwarf
-WMerchant
+SellsHerbs
+SellsMushrooms
+SellsCrystals
+SellsAlchemyMachine
+SellsOrganic
+SellsInorganic
+SellsIngredients
+IsHerbalist
+IsMushroomer
+IsDwarfMiner
+IsAlchemist
+IsTravelingMerchant
 ```
 
 If left unspecified, the trader will have no tags.
