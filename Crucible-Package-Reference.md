@@ -259,6 +259,25 @@ The rightEye sprite. This should be the name of a png file inside your mod folde
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
+### beard
+A collection of properties controlling the appearance of the customer's beard.
+
+If unspecified, the beard of the customer specified by inheritFrom is used.
+
+#### background
+The beard background sprite. This should be the name of a png file inside your mod folder.
+
+If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
+
+#### contour
+The beard sprite. This should be the name of a png file inside your mod folder.
+
+If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
+
+#### scratches
+The scratches background sprite. This should be the name of a png file inside your mod folder. This image should contain the "scratches" which will be overlayed on the beard background.
+
+If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
 ### body
 A collection of properties controlling the appearance of the customer's bace.
@@ -930,6 +949,26 @@ The rightEye sprite. This should be the name of a png file inside your mod folde
 
 If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
+
+### beard
+A collection of properties controlling the appearance of the trader's beard.
+
+If unspecified, the beard of the trader specified by inheritFrom is used.
+
+#### background
+The beard background sprite. This should be the name of a png file inside your mod folder.
+
+If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
+
+#### contour
+The beard sprite. This should be the name of a png file inside your mod folder.
+
+If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
+
+#### scratches
+The scratches background sprite. This should be the name of a png file inside your mod folder. This image should contain the "scratches" which will be overlayed on the beard background.
+
+If unspecified, this sprite will be replaced with a blank sprite meaning nothing will be shown for this sprite.
 
 ### body
 A collection of properties controlling the appearance of the trader's bace.
