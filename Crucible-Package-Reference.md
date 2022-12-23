@@ -751,6 +751,24 @@ Recipe Book Slots Upgrade
 
 This property specifies the closeness level required for this item to show up in the trader's inventory. It should range from 0 to the maximum trader closeness specified using the maxCloseness property.
 
+### chanceToAppear
+*Required*
+*0-1*
+
+This property specifies the chance for this item to appear in the trader's inventory. This is a number between 0 and 1 where 0.5 is equivalent to 50%
+
+### minCount
+*Required*
+*1-infinity*
+
+This property specifies the minimum number of an item which can appear in a trader's inventory. If this value is set to the same value as maxCount there will be no randomness to the count of the item if it spawns in the trader's inventory.
+
+### maxCount
+*Required*
+*1-infinity*
+
+This property specifies the maximum number of an item which can appear in a trader's inventory. If this value is set to the same value as minCount there will be no randomness to the count of the item if it spawns in the trader's inventory.
+
 ## hagglingThemes
 *Optional*
 
